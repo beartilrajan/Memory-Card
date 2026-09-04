@@ -1,0 +1,26 @@
+*,
+.root,
+body {
+  padding: 0;
+  margin: 0;
+}
+
+.contents {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1rem;
+}
+
+.card {
+  border: 2px solid black;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 12px;
+}
+
+
+.card > p {
+  font-size: 2rem;
+  font-weight: bold;
+}
