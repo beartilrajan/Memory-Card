@@ -1,29 +1,41 @@
 import React, { Profiler } from "react";
 import Header from "./components/Header";
 import Card from "./components/Card";
+import { resumeAndPrerender } from "react-dom/static";
 
 export default function App() {
   const [data, setData] = React.useState([]);
   const [clicked, setClicked] = React.useState(new Set());
-
+  
+  const counter = clicked.size;
   React.useEffect(() => {
-    fetch(`https://pokeapi.co/api/v2/pokemon?limit=20`)
-      .then((res) => res.json())
-      .then((json) => {
-        const detail = json.results.map((pokemon) =>
-          fetch(pokemon.url).then((res) => res.json()),
-        );
-        Promise.all(detail).then((detailedresponse) =>
-          setData(detailedresponse),
-        );
-      });
+    const random = new Set();
+    while (random.size < 20) {
+      random.add(Math.floor(Math.random() * 1025) + 1);
+    }
+    const detail = Array.from(random).map((id) =>
+      fetch(`https://pokeapi.co/api/v2/pokemon/${id}`).then((res) =>
+        res.json(),
+      ),
+    );
+    Promise.all(detail).then((detailedresponse) => setData(detailedresponse));
   }, []);
 
+  function shuffleCards(cards) {
+    const shuffled = [...cards];
+    for (let index = shuffled.length - 1; index > 0; index--) {
+      const randomIndex = Math.floor(Math.random() * (index + 1));
+      [shuffled[index], shuffled[randomIndex]] = [
+        shuffled[randomIndex],
+        shuffled[index],
+      ];
+    }
+    return shuffled;
+  }
   function isClicked(name) {
-    console.log("clicked")
-    
     if (clicked.has(name)) {
-      console.log("You Lost");
+      setClicked(new Set());
+      alert(`You Lost Your streak was ${counter}`)
     } else {
       setClicked((prev) => {
         const newSet = new Set(prev);
@@ -31,16 +43,17 @@ export default function App() {
         return newSet;
       });
     }
-    console.log(clicked)
+    setData((previous) => shuffleCards(previous));
   }
+  console.log(clicked);
 
   return (
     <>
-      <Header />
+      <Header number={counter} />
       <div className="contents">
         {data.map((item) => (
           <Card
-            functionsent = {isClicked}
+            functionsent={() => isClicked(item.name)}
             key={item.id}
             name={item.name}
             image={item.sprites.front_default}
