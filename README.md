@@ -1,16 +1,56 @@
-# React + Vite
+# Memory Card
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A React memory card game powered by the [PokéAPI](https://pokeapi.co/). Select each Pokémon once to build your streak. After every selection, the cards are shuffled. Selecting a Pokémon that you have already chosen ends the streak and resets the score.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Loads 20 random Pokémon when the game starts
+- Displays each Pokémon's image and name
+- Shuffles the cards after every selection
+- Tracks the current streak
+- Resets the streak when a card is selected twice
 
-## React Compiler
+## Getting started
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Requirements
 
-## Expanding the Oxlint configuration
+- Node.js 18 or newer
+- npm
+- An internet connection, so the app can request Pokémon data from PokéAPI
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+### Installation
+
+```bash
+npm install
+```
+
+### Development
+
+Start the Vite development server:
+
+```bash
+npm run dev
+```
+
+Open the local URL shown in the terminal, usually `http://localhost:5173`.
+
+## Available scripts
+
+| Command           | Description                                  |
+| ----------------- | -------------------------------------------- |
+| `npm run dev`     | Start the development server with hot reload |
+| `npm run build`   | Create a production build in `dist/`         |
+| `npm run preview` | Preview the production build locally         |
+| `npm run lint`    | Check the source with Oxlint                 |
+
+## How it works
+
+On startup, the app chooses 20 unique Pokémon IDs from 1 to 1025 and requests their data from PokéAPI. The selected Pokémon names are stored in a `Set`, which makes it possible to detect repeated selections. The card list is shuffled after every click so the cards do not stay in the same position.
+
+## Tech stack
+
+- React 19
+- Vite
+- JavaScript (ES modules)
+- Oxlint
+- PokéAPI
